@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Ko'paytirish jadvali – o'yin bilan yodla!</title>
+<meta name="claude:search" content="Ko'paytirish jadvalini o'rganish sayti 5-sinf o'quvchilari uchun. Jadvalni ko'rib chiqish, mashq qilish va vaqtga qarshi o'yin o'ynash mumkin. Yorqin, o'yinga o'xshash dizayn, yulduzlar va rekordlar bilan.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{--bg:#fff7e6;--card:#ffffff;--ink:#2b2350;--mut:#6b6490;--p:#6c4cf1;--p2:#ffd23f;--ok:#17b26a;--bad:#f04b5a;--line:#e8dfc8;
+--sh:0 6px 0 rgba(43,35,80,.14);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1840;--card:#2a2360;--ink:#fff6dd;--mut:#b9b2e6;--p:#9b83ff;--p2:#ffd23f;--line:#3d3580;--sh:0 6px 0 rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#1d1840;--card:#2a2360;--ink:#fff6dd;--mut:#b9b2e6;--p:#9b83ff;--p2:#ffd23f;--line:#3d3580;--sh:0 6px 0 rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-weight:600;font-size:18px;min-height:100vh}
+h1,h2,.big,button{font-family:"Baloo 2",Nunito,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+header{text-align:center;padding:12px 0 4px}
+h1{font-size:clamp(30px,7vw,48px);margin:0;font-weight:800;line-height:1.05}
+h1 span{display:inline-block;background:var(--p);color:#fff;padding:0 .3em;border-radius:14px;transform:rotate(-3deg)}
+.sub{color:var(--mut);margin:8px 0 0}
+.stats{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.stat{background:var(--card);border:3px solid var(--ink);border-radius:16px;padding:6px 14px;box-shadow:var(--sh);font-weight:800}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 16px}
+nav button{font-size:14px;font-weight:700;padding:10px 2px;border:3px solid var(--ink);border-radius:16px;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:var(--sh)}
+nav button[aria-selected="true"]{background:var(--p);color:#fff}
+button:focus-visible{outline:4px solid var(--p2);outline-offset:2px}
+.panel{background:var(--card);border:3px solid var(--ink);border-radius:24px;padding:18px;box-shadow:var(--sh)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{width:46px;height:46px;border-radius:50%;border:3px solid var(--ink);background:var(--bg);color:var(--ink);font-size:20px;font-weight:800;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--p2);color:#2b2350}
+.rows{display:grid;gap:8px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-radius:14px;background:var(--bg);font-size:24px;font-weight:800;cursor:pointer;border:3px solid transparent;font-family:"Baloo 2",sans-serif}
+.row:nth-child(odd){background:color-mix(in srgb,var(--p) 12%,var(--bg))}
+.row b{color:var(--p)}
+.row .ans{visibility:hidden}
+.hide .row .ans{visibility:hidden}
+.show .row .ans{visibility:visible}
+.row.open .ans{visibility:visible}
+.tools{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn{font-size:20px;font-weight:700;padding:10px 18px;border:3px solid var(--ink);border-radius:16px;background:var(--p2);color:#2b2350;cursor:pointer;box-shadow:var(--sh)}
+.btn.alt{background:var(--card);color:var(--ink)}
+.q{text-align:center}
+.big{font-size:clamp(52px,16vw,96px);font-weight:800;line-height:1.1;margin:6px 0 14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{font-size:32px;font-weight:800;padding:14px;border:3px solid var(--ink);border-radius:18px;background:var(--bg);color:var(--ink);cursor:pointer;box-shadow:var(--sh)}
+.opts button.ok{background:var(--ok);color:#fff}
+.opts button.no{background:var(--bad);color:#fff}
+.inp{font:800 40px "Baloo 2",sans-serif;width:70%;max-width:240px;text-align:center;padding:8px;margin-bottom:14px;border:3px solid var(--ink);border-radius:16px;background:var(--bg);color:var(--ink)}
+.mist{text-align:left;margin:12px 0;display:grid;gap:6px}
+.mist div{padding:8px 12px;border-radius:12px;background:var(--bg);font-weight:800}
+.msg{min-height:32px;font-size:22px;font-weight:800;margin-top:12px}
+.bar{height:16px;border-radius:99px;background:var(--bg);border:3px solid var(--ink);overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;width:100%;background:var(--ok);transform-origin:left;transition:transform 1s linear}
+.end{text-align:center}
+.end .big{margin:4px 0}
+.stars{font-size:48px;letter-spacing:6px}
+.hint{color:var(--mut);font-size:16px;margin-top:10px}
+.pop{animation:pop .35s ease}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Ko'paytirish <span>jadvali</span></h1>
+<p class="sub">Ko'r, mashq qil, o'yna – va yodla!</p>
+<div class="stats"><div class="stat" id="st1">⭐ 0</div><div class="stat" id="st2">🏆 Rekord: 0</div></div>
+</header>
+<nav role="tablist">
+<button role="tab" data-t="learn" aria-selected="true">📖 O'rgan</button>
+<button role="tab" data-t="practice" aria-selected="false">✏️ Mashq</button>
+<button role="tab" data-t="game" aria-selected="false">⚡ O'yin</button>
+<button role="tab" data-t="test" aria-selected="false">📝 Test</button>
+</nav>
+<section class="panel" id="view" aria-live="polite"></section>
+</main>
+<script>
+(function(){
+var view=document.getElementById('view'),tabs=document.querySelectorAll('nav button');
+var store={stars:0,best:0};
+try{var s=JSON.parse(localStorage.getItem('kj')||'null');if(s)store=s}catch(e){}
+function save(){try{localStorage.setItem('kj',JSON.stringify(store))}catch(e){}
+document.getElementById('st1').textContent='⭐ '+store.stars;
+document.getElementById('st2').textContent='🏆 Rekord: '+store.best}
+save();
+var cur=2,hidden=false;
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function mk(el,cls,txt){var e=document.createElement(el);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function learn(){
+view.textContent='';
+var chips=mk('div','chips');
+for(var n=2;n<=10;n++){(function(n){var c=mk('button','chip',n);c.setAttribute('aria-pressed',n===cur);
+c.onclick=function(){cur=n;learn()};chips.appendChild(c)})(n)}
+view.appendChild(chips);
+var rows=mk('div','rows'+(hidden?'':' show'));
+for(var i=1;i<=10;i++){(function(i){var r=mk('div','row');
+r.appendChild(mk('span','',cur+' × '+i+' ='));var a=mk('b','ans',cur*i);r.appendChild(a);
+r.onclick=function(){r.classList.toggle('open')};rows.appendChild(r)})(i)}
+view.appendChild(rows);
+var t=mk('div','tools');
+var b1=mk('button','btn alt',hidden?'👀 Javoblarni ko\'rsat':'🙈 Javoblarni yashir');
+b1.onclick=function(){hidden=!hidden;learn()};
+var b2=mk('button','btn','✏️ Mashq qilaylik');b2.onclick=function(){go('practice')};
+t.appendChild(b1);t.appendChild(b2);view.appendChild(t);
+view.appendChild(mk('p','hint',hidden?'Javobni o\'ylab ko\'r, keyin qatorga bos.':'Maslahat: javoblarni yashirib, o\'zingni sina!'));
+}
+var pr={n:0,ok:0,tot:10,lock:false};
+function deck(mode,n){var l=[],seen={},a,b,k;
+if(mode==='practice'){for(b=1;b<=10;b++)l.push([cur,b])}
+else{for(a=2;a<=10;a++)for(b=1;b<=10;b++){k=Math.min(a,b)+'x'+Math.max(a,b);if(!seen[k]){seen[k]=1;l.push([a,b])}}}
+l.sort(function(){return Math.random()-.5});return l.slice(0,n)}
+function question(p){
+var a=p[0],b=p[1],ans=a*b,set={};set[ans]=1;
+while(Object.keys(set).length<4){var w=a*rnd(1,10)+rnd(-2,2);if(w>0&&!set[w])set[w]=1;else if(w<=0){set[ans+rnd(1,5)]=1}}
+var o=Object.keys(set).map(Number).sort(function(){return Math.random()-.5});
+return{a:a,b:b,ans:ans,o:o}
+}
+function practice(){
+pr={n:0,ok:0,tot:10,lock:false,deck:deck('practice',10)};nextQ('practice')}
+var tm=null;
+function nextQ(mode){
+clearInterval(tm);
+view.textContent='';
+if(pr.n>=pr.tot)return finish(mode);
+var q=question(pr.deck[pr.n]),box=mk('div','q');
+if(mode==='game'){var bar=mk('div','bar'),i=mk('i');bar.appendChild(i);box.appendChild(bar);
+var left=5;i.style.transform='scaleX(1)';setTimeout(function(){i.style.transform='scaleX(0)'},30);
+tm=setInterval(function(){left--;if(left<=0){clearInterval(tm);answer(null,q,mode,box)}},1000)}
+box.appendChild(mk('div','hint','Savol '+(pr.n+1)+' / '+pr.tot+(mode==='practice'?' · '+cur+' jadvali':'')));
+box.appendChild(mk('div','big',q.a+' × '+q.b+' = ?'));
+var o=mk('div','opts');
+q.o.forEach(function(v){var b=mk('button','',v);b.onclick=function(){answer(v,q,mode,box,b)};o.appendChild(b)});
+box.appendChild(o);box.appendChild(mk('div','msg',''));view.appendChild(box);
+}
+function answer(v,q,mode,box,btn){
+if(pr.lock)return;pr.lock=true;clearInterval(tm);
+var msg=box.querySelector('.msg'),btns=box.querySelectorAll('.opts button');
+btns.forEach(function(b){b.disabled=true;if(+b.textContent===q.ans)b.classList.add('ok')});
+if(v===q.ans){pr.ok++;store.stars++;msg.textContent=['Barakalla! 🎉','Zo\'r! 🔥','Ajoyib! 🌟','Dahshat! 🚀'][rnd(0,3)];msg.classList.add('pop')}
+else{if(btn)btn.classList.add('no');msg.textContent=(v===null?'Vaqt tugadi! ':'Xato. ')+q.a+' × '+q.b+' = '+q.ans}
+save();
+setTimeout(function(){pr.n++;pr.lock=false;nextQ(mode)},v===q.ans?700:1700);
+}
+function finish(mode){
+view.textContent='';
+var e=mk('div','end'),p=Math.round(pr.ok/pr.tot*100),st=p>=90?3:p>=60?2:p>=30?1:0;
+if(mode==='game'&&pr.ok>store.best){store.best=pr.ok;save()}
+e.appendChild(mk('div','stars','⭐'.repeat(st)+'☆'.repeat(3-st)));
+e.appendChild(mk('div','big',pr.ok+' / '+pr.tot));
+e.appendChild(mk('p','',p>=90?'Sen jadval ustasisan! 👑':p>=60?'Yaxshi natija! Yana bir marta urinib ko\'r.':'Hech qisi yo\'q! Avval jadvalni qayta ko\'rib chiq.'));
+var t=mk('div','tools');t.style.justifyContent='center';
+var a=mk('button','btn','🔁 Yana o\'ynash');a.onclick=function(){mode==='game'?game():practice()};
+var b=mk('button','btn alt','📖 Jadvalga qaytish');b.onclick=function(){go('learn')};
+t.appendChild(a);t.appendChild(b);e.appendChild(t);view.appendChild(e);
+}
+function game(){pr={n:0,ok:0,tot:10,lock:false,deck:deck('game',10)};nextQ('game')}
+var ts=null;
+function test(){ts={d:deck('test',20),i:0,r:[]};tq()}
+function tq(){
+view.textContent='';
+if(ts.i>=ts.d.length)return tres();
+var p=ts.d[ts.i],box=mk('div','q');
+box.appendChild(mk('div','hint','Test · savol '+(ts.i+1)+' / '+ts.d.length));
+box.appendChild(mk('div','big',p[0]+' × '+p[1]+' = ?'));
+var inp=mk('input','inp');inp.type='number';inp.inputMode='numeric';inp.setAttribute('aria-label','Javob');
+var nb=mk('button','btn',ts.i===ts.d.length-1?'Tugatish':'Keyingisi');
+function sub(){if(inp.value==='')return;ts.r.push([p[0],p[1],+inp.value]);ts.i++;tq()}
+nb.onclick=sub;inp.onkeydown=function(e){if(e.key==='Enter')sub()};
+box.appendChild(inp);box.appendChild(document.createElement('br'));box.appendChild(nb);
+box.appendChild(mk('p','hint','Javobni yozib, Enter bos. Natijani oxirida ko\'rasan.'));
+view.appendChild(box);inp.focus()}
+function tres(){
+var ok=0,bad=[];
+ts.r.forEach(function(x){if(x[0]*x[1]===x[2])ok++;else bad.push(x)});
+var tot=ts.r.length,p=ok/tot*100,g=p>=90?5:p>=70?4:p>=50?3:2;
+store.stars+=ok;save();
+view.textContent='';
+var e=mk('div','end');
+e.appendChild(mk('div','hint','Sening bahoing'));
+e.appendChild(mk('div','big',g+' · '+ok+'/'+tot));
+e.appendChild(mk('p','',g===5?'A\'lo! Sen jadval ustasisan! 👑':g===4?'Yaxshi! Xatolaringni qayta ko\'r.':'Yana mashq qil, albatta uddalaysan! 💪'));
+if(bad.length){var m=mk('div','mist');m.appendChild(mk('h2','','Xatolar:'));
+bad.forEach(function(x){m.appendChild(mk('div','',x[0]+' × '+x[1]+' = '+x[0]*x[1]+'  (sen: '+x[2]+')'))});e.appendChild(m)}
+var t=mk('div','tools');t.style.justifyContent='center';
+var a=mk('button','btn','🔁 Yangi test');a.onclick=test;
+var b=mk('button','btn alt','📖 Jadvalga qaytish');b.onclick=function(){go('learn')};
+t.appendChild(a);t.appendChild(b);e.appendChild(t);view.appendChild(e)}
+function go(t){
+clearInterval(tm);
+tabs.forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});
+if(t==='learn')learn();else if(t==='practice')practice();else if(t==='game')game();else test()}
+tabs.forEach(function(b){b.onclick=function(){go(b.dataset.t)}});
+learn();
+})();
+</script>
+</body>
+</html>
